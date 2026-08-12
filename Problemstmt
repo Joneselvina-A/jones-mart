@@ -1,0 +1,205 @@
+# Problem Statement
+
+## 1. Title
+
+**Jones Mart – Smart Mart Management System**
+
+## 2. Domain
+
+**Retail / E-Commerce / Inventory Management**
+
+## 3. Who is the User?
+
+1. **Customer** – Browses products, checks prices and availability, adds products to the cart, and places orders.
+2. **Mart Staff/Seller** – Manages products, stock, prices, and customer orders.
+3. **Admin/Manager** – Manages users, staff, products, categories, inventory, and overall mart operations.
+
+## 4. What Problem Are We Solving?
+
+Traditional marts often depend on manual processes for managing products, stock, prices, and customer orders. This can lead to incorrect inventory information, difficulty in finding products, and delays in order processing. For example, a customer may visit Jones Mart expecting a particular product to be available, only to discover that it is out of stock. Jones Mart provides a digital platform that allows customers to check products and place orders while helping staff efficiently manage inventory and daily mart operations.
+
+## 5. Proposed Solution
+
+The **Jones Mart** application will provide the following features:
+
+* **User Registration & Login**
+
+  * Customers, staff, and administrators can securely log in.
+  * Role-based access will be provided.
+
+* **Product Management**
+
+  * Staff/Admin can add, edit, and remove products.
+  * Store product name, price, description, image, and stock quantity.
+
+* **Product Categories**
+
+  * Organize products into categories such as groceries, beverages, household items, personal care, etc.
+
+* **Product Search**
+
+  * Customers can search for products by name.
+  * Customers can filter products by category, price, and availability.
+
+* **Shopping Cart**
+
+  * Customers can add products to their cart.
+  * Customers can change quantities or remove items.
+
+* **Order Management**
+
+  * Customers can place orders.
+  * Staff can view and process customer orders.
+  * Order status can be updated from **Pending → Confirmed → Ready → Completed**.
+
+* **Inventory Management**
+
+  * Staff can view current stock levels.
+  * Stock is automatically reduced when an order is confirmed.
+  * The system can identify low-stock products.
+
+* **Price Management**
+
+  * Authorized staff can update product prices.
+  * Customers always see the latest available price.
+
+* **Customer Order History**
+
+  * Customers can view their previous orders and order details.
+
+* **Notifications**
+
+  * Customers can receive notifications when an order is confirmed, ready, or completed.
+
+* **Admin Dashboard**
+
+  * Admin can manage users, products, categories, inventory, and orders.
+  * Admin can view basic sales and inventory reports.
+
+## 6. Core Entities / Database Tables
+
+### 1. User
+
+* `id`
+* `name`
+* `email`
+* `password`
+* `phone`
+* `role`
+
+### 2. Product
+
+* `id`
+* `name`
+* `description`
+* `price`
+* `stock_quantity`
+* `category_id`
+* `image_url`
+* `status`
+
+### 3. Category
+
+* `id`
+* `name`
+* `description`
+
+### 4. Cart
+
+* `id`
+* `user_id`
+* `created_at`
+
+### 5. CartItem
+
+* `id`
+* `cart_id`
+* `product_id`
+* `quantity`
+
+### 6. Order
+
+* `id`
+* `user_id`
+* `total_amount`
+* `order_date`
+* `status`
+
+### 7. OrderItem
+
+* `id`
+* `order_id`
+* `product_id`
+* `quantity`
+* `price`
+
+### 8. Inventory
+
+* `id`
+* `product_id`
+* `quantity`
+* `last_updated`
+
+### 9. Notification
+
+* `id`
+* `user_id`
+* `message`
+* `type`
+* `is_read`
+* `created_at`
+
+## 7. User Roles & Permissions
+
+| Role              | Permissions                                                                               |
+| ----------------- | ----------------------------------------------------------------------------------------- |
+| **Admin/Manager** | Manage users, staff, products, categories, inventory, orders, prices, and reports         |
+| **Staff**         | Manage products, update stock and prices, view orders, and update order status            |
+| **Customer**      | Browse products, search products, add items to cart, place orders, and view order history |
+
+## 8. Success Criteria
+
+* A customer should be able to **register and log in within 1 minute**.
+* A customer should be able to **find a product within 30 seconds** using search or categories.
+* A customer should be able to **add products to the cart and place an order within 2 minutes**.
+* The system should prevent customers from ordering **out-of-stock products**.
+* Staff should be able to **add or update a product within 1 minute**.
+* Inventory should be updated automatically when an order is confirmed.
+* Customers should be able to view their **current order status** at any time.
+* Admin should be able to view basic **sales and inventory information** from the dashboard.
+
+## 9. Out of Scope
+
+The following features will **not be developed in the initial version**:
+
+* Home delivery GPS/live tracking.
+* Advanced AI product recommendations.
+* Voice-based shopping.
+* Dedicated Android/iOS mobile applications.
+* Multi-store/branch management.
+* International shipping.
+* Cryptocurrency payments.
+* Advanced warehouse management.
+* Automated AI chatbot.
+* Integration with external supermarket systems.
+* Advanced financial/accounting management.
+
+## 10. Chosen Track
+
+**Java – Spring Boot**
+
+### Proposed Technology Stack
+
+* **Backend:** Java + Spring Boot
+* **Frontend:** React.js
+* **Database:** MySQL
+* **ORM:** Spring Data JPA / Hibernate
+* **Security:** Spring Security + JWT
+* **API:** REST API
+* **Build Tool:** Maven
+* **Testing:** JUnit + Postman
+* **Version Control:** Git/GitHub
+
+### Why Java Spring Boot?
+
+**Spring Boot** is a suitable choice for Jones Mart because it supports secure and scalable web applications. Spring Security can be used for authentication and role-based permissions, while Spring Data JPA and Hibernate make it easier to manage products, customers, orders, and inventory. The system can also be expanded later with features such as online payments, delivery tracking, and multiple mart branches.
